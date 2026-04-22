@@ -1,0 +1,488 @@
+{
+  "info": {
+    "name": "E-Tender Platform API",
+    "description": "Complete REST API collection for E-Tender Platform - MCA Final Year Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080/api" },
+    { "key": "token",    "value": "" }
+  ],
+  "item": [
+    {
+      "name": "🔐 Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Test Supplier\",\n  \"email\": \"test@supplier.com\",\n  \"mobile\": \"9876543210\",\n  \"password\": \"Test@123\",\n  \"organizationName\": \"Test Corp\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login as Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var resp = pm.response.json();",
+                  "pm.collectionVariables.set('token', resp.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@etender.com\",\n  \"password\": \"Admin@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login as User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"supplier@etender.com\",\n  \"password\": \"User@123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📋 Tenders",
+      "item": [
+        {
+          "name": "Get All Tenders",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/tenders"
+          }
+        },
+        {
+          "name": "Get Tender by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/tenders/1"
+          }
+        },
+        {
+          "name": "Search Tenders",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/tenders/search?q=road",
+              "query": [{ "key": "q", "value": "road" }]
+            }
+          }
+        },
+        {
+          "name": "Filter Tenders",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/tenders/filter?category=Infrastructure&status=OPEN",
+              "query": [
+                { "key": "category", "value": "Infrastructure" },
+                { "key": "status",   "value": "OPEN" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Tender (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "url": "{{base_url}}/tenders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"School Building Construction\",\n  \"description\": \"Construction of 2-storey school building with 20 classrooms.\",\n  \"category\": \"Infrastructure\",\n  \"budget\": 15000000,\n  \"deadline\": \"2025-06-30T17:00:00\",\n  \"eligibility\": \"Registered civil contractors with 5+ years experience\",\n  \"status\": \"OPEN\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Tender (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "url": "{{base_url}}/tenders/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Tender Title\",\n  \"description\": \"Updated description\",\n  \"category\": \"Infrastructure\",\n  \"budget\": 55000000,\n  \"deadline\": \"2025-07-30T17:00:00\",\n  \"eligibility\": \"Updated eligibility\",\n  \"status\": \"OPEN\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Tender (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/tenders/5"
+          }
+        }
+      ]
+    },
+    {
+      "name": "💼 Bids",
+      "item": [
+        {
+          "name": "Get All Bids",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/bids"
+          }
+        },
+        {
+          "name": "Get Bids by Tender (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/bids/tender/1"
+          }
+        },
+        {
+          "name": "Submit Bid (User)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "url": "{{base_url}}/bids",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenderId\": 1,\n  \"bidAmount\": 48500000,\n  \"proposalText\": \"We propose to complete this project in 18 months using modern construction methods. Our team has 10+ years of experience in road construction with ISO certification.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Evaluate Bid (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "url": "{{base_url}}/bids/1/evaluate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APPROVED\",\n  \"remark\": \"Bid meets all eligibility criteria. Cost is competitive.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Withdraw Bid (User)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/bids/1/withdraw"
+          }
+        }
+      ]
+    },
+    {
+      "name": "📄 Documents",
+      "item": [
+        {
+          "name": "Get All Documents",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/documents"
+          }
+        },
+        {
+          "name": "Upload Document",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/documents/upload?tenderId=1",
+              "query": [{ "key": "tenderId", "value": "1" }]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "file", "type": "file", "src": "/path/to/your/document.pdf" }]
+            }
+          }
+        },
+        {
+          "name": "Verify Document (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "url": "{{base_url}}/documents/1/verify",
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"status\": \"VERIFIED\" }"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏆 Contracts",
+      "item": [
+        {
+          "name": "Get All Contracts",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/contracts"
+          }
+        },
+        {
+          "name": "Allot Contract (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "url": "{{base_url}}/contracts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenderId\": 1,\n  \"bidId\": 1\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔔 Notifications",
+      "item": [
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/notifications"
+          }
+        },
+        {
+          "name": "Create Notification (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "url": "{{base_url}}/notifications",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"New Tender Published\",\n  \"message\": \"A new infrastructure tender has been published. Deadline: 30 days.\",\n  \"targetRole\": \"USER\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📊 Dashboard",
+      "item": [
+        {
+          "name": "Admin Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/dashboard/admin"
+          }
+        },
+        {
+          "name": "User Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/dashboard/user"
+          }
+        }
+      ]
+    },
+    {
+      "name": "📈 Reports",
+      "item": [
+        {
+          "name": "Tender Report",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/reports/tenders"
+          }
+        },
+        {
+          "name": "Bid Report",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/reports/bids"
+          }
+        },
+        {
+          "name": "Contract Report",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/reports/contracts"
+          }
+        }
+      ]
+    },
+    {
+      "name": "👤 Users",
+      "item": [
+        {
+          "name": "Get All Users (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/users"
+          }
+        },
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/users/me"
+          }
+        },
+        {
+          "name": "Update My Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "url": "{{base_url}}/users/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Updated Name\",\n  \"mobile\": \"9876543210\",\n  \"organizationName\": \"Updated Corp Pvt Ltd\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "url": "{{base_url}}/users/me/password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"User@123\",\n  \"newPassword\": \"NewPass@456\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "💬 Feedback",
+      "item": [
+        {
+          "name": "Get All Feedback (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/feedback"
+          }
+        },
+        {
+          "name": "Submit Feedback (User)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "url": "{{base_url}}/feedback",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Excellent platform. Very transparent and easy to use!\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📨 Contact",
+      "item": [
+        {
+          "name": "Submit Contact Message",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/contact",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"subject\": \"Query about tender process\",\n  \"message\": \"I would like to know more about the eligibility criteria for IT tenders.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Messages (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ℹ️ About",
+      "item": [
+        {
+          "name": "Get About Content",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/about"
+          }
+        },
+        {
+          "name": "Update About (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type",  "value": "application/json" }
+            ],
+            "url": "{{base_url}}/about/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"About E-Tender Platform\",\n  \"description\": \"Updated about content here.\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
