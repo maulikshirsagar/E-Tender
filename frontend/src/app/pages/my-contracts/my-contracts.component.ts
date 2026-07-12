@@ -13,7 +13,7 @@ import { ContractService } from '../../services/api.services';
       <div class="main-content">
 
         <div class="top-navbar">
-          <div class="page-title">My Contracts</div>
+          <div class="page-title">Contracts</div>
         </div>
 
         <div *ngIf="loading" class="text-center py-5">

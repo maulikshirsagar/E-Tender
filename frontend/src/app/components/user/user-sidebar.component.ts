@@ -9,7 +9,7 @@ import { AuthService } from '../../services/auth.service';
   template: `
     <div class="sidebar">
       <div class="sidebar-brand">
-        <div class="brand-icon">🏛️</div>
+        <div class="brand-icon">👥</div>
         <div>
           <div class="brand-text">E-Tender</div>
           <div class="brand-sub">Supplier Portal</div>
@@ -35,7 +35,7 @@ import { AuthService } from '../../services/auth.service';
           <i class="bi bi-folder2-open"></i> My Documents
         </a>
         <a routerLink="/my-contracts" routerLinkActive="active">
-          <i class="bi bi-award"></i> My Contracts
+          <i class="bi bi-award"></i> Contracts
         </a>
         <a routerLink="/notifications" routerLinkActive="active">
           <i class="bi bi-bell"></i> Notifications

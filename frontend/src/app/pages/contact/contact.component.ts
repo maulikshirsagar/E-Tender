@@ -68,8 +68,8 @@ import { ContactService } from '../../services/api.services';
               <h6 style="font-weight:700;color:#1a3c5e">Contact Info</h6>
               <div style="font-size:14px;color:#475569;margin-top:12px">
                 <p><i class="bi bi-envelope me-2" style="color:#f59e0b"></i>support&#64;etender.gov.in</p>
-                <p><i class="bi bi-telephone me-2" style="color:#f59e0b"></i>1800-XXX-XXXX</p>
-                <p><i class="bi bi-geo-alt me-2" style="color:#f59e0b"></i>Government Complex, New Delhi - 110001</p>
+                <p><i class="bi bi-telephone me-2" style="color:#f59e0b"></i>9373391445</p>
+                <p><i class="bi bi-geo-alt me-2" style="color:#f59e0b"></i>Government Complex, pune - 411041</p>
                 <p><i class="bi bi-clock me-2" style="color:#f59e0b"></i>Mon–Fri, 9 AM – 5 PM</p>
               </div>
             </div>
